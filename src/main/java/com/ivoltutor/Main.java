@@ -60,5 +60,6 @@ public class Main {
         //test 10
         System.out.println("TEST 10:");
         System.out.println(repository.findById(2));
+
     }
 }
