@@ -1,6 +1,7 @@
 package com.ivoltutor;
 import com.ivoltutor.model.Student;
 import com.ivoltutor.repository.StudentRepository;
+import com.ivoltutor.service.StudentService;
 
 import java.math.BigDecimal;
 
@@ -8,26 +9,27 @@ public class Main {
     public static void main(String[] args) {
 
         StudentRepository repository = new StudentRepository();
+        StudentService service = new StudentService(repository);
 
         //test 1
         System.out.println("TEST 1:");
         Student student1 = new Student(1, "Ast", "Tesla", "pipa@gmail.com", BigDecimal.valueOf(20));
         Student student2 = new Student(2, "Yarik", "Shapa", "yarik@gmail.com", BigDecimal.valueOf(15));
 
-        repository.save(student1);
-        repository.save(student2);
+        service.addStudent(student1);
+        service.addStudent(student2);
 
-        System.out.println(repository.count());                     //expected: 2
+        System.out.println(service.getAllStudents().size());                     //expected: 2
 
         //test 2
         System.out.println("TEST 2:");
-        for (Student student : repository.findAll()) {
+        for (Student student : service.getAllStudents()) {
             System.out.println(student.getFullName());              //expected: Ast Tesla Yarik Shapa
         }
 
         //test 3
         System.out.println("TEST 3:");
-        System.out.println(repository.findById(1).getFullName());   //exected: Ast Tesla
+        System.out.println(service.findById(1).getFullName());   //exected: Ast Tesla
 
         //test 4
         System.out.println("TEST 4:");

@@ -26,16 +26,10 @@ public class StudentRepository {
     }
 
     public boolean deleteById(int id) {
-        if  (this.students.containsKey(id)) {
-            this.students.remove(id);
-            return true;
-        }
-        return false;
+        return students.remove(id) != null;
     }
 
     public int count() {
         return students.size();
     }
-
-
 }
