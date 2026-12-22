@@ -1,41 +1,36 @@
 package com.ivoltutor.repository;
 import com.ivoltutor.model.Student;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class StudentRepository {
-    private final List<Student> students;
+    private final Map<Integer, Student> students;
 
-    public StudentRepository(List<Student> students) {
-        this.students = students;
+    public StudentRepository() {
+        this.students = new HashMap<>();
     }
 
     public void save(Student newStudent) {
-        if  (!this.students.contains(newStudent)) {
-            for (Student student : this.students) {
-                if  (student.getId() == newStudent.getId()) {
-                    return;
-                }
-            }
-            students.add(newStudent);
-        }
+        students.putIfAbsent(newStudent.getId(), newStudent);
     }
 
     public List<Student> findAll() {
-        return List.copyOf(students);
+        return new ArrayList<>(students.values());
     }
 
     public Student findById(int id) {
-        for (Student student : students) {
-            if (student.getId() == id) {
-                return student;
-            }
-        }
-        return null;
+        return this.students.get(id);
     }
 
     public boolean deleteById(int id) {
-        return this.students.removeIf(student -> student.getId() == id);
+        if  (this.students.containsKey(id)) {
+            this.students.remove(id);
+            return true;
+        }
+        return false;
     }
 
     public int count() {

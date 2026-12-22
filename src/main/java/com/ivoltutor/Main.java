@@ -3,12 +3,11 @@ import com.ivoltutor.model.Student;
 import com.ivoltutor.repository.StudentRepository;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args) {
 
-        StudentRepository repository = new StudentRepository(new ArrayList<>());
+        StudentRepository repository = new StudentRepository();
 
         //test 1
         System.out.println("TEST 1:");
@@ -59,7 +58,7 @@ public class Main {
 
         //test 10
         System.out.println("TEST 10:");
-        System.out.println(repository.findById(2));
+        System.out.println(repository.findById(2));                 //expected: null
 
     }
 }
