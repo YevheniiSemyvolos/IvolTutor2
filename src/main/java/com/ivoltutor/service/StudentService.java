@@ -1,5 +1,7 @@
 package com.ivoltutor.service;
 
+import com.ivoltutor.exception.DuplicateStudentException;
+import com.ivoltutor.exception.StudentNotFoundException;
 import com.ivoltutor.repository.StudentRepository;
 import com.ivoltutor.model.Student;
 
@@ -14,16 +16,22 @@ public class StudentService {
         this.repository = repository;
     }
 
-    public boolean addStudent(Student student) {
-        if (repository.findById(student.getId()) == null) {
-            repository.save(student);
-            return true;
+    public void addStudent(Student student) {
+        if (student == null) {
+            throw new StudentNotFoundException("Student cannot be null");
         }
-        return false;
+        if (repository.findById(student.getId()) != null) {
+            throw new DuplicateStudentException("Student with id " + student.getId() + " already exists");
+        }
+        repository.save(student);
     }
 
     public Student getStudentById(int id) {
-        return repository.findById(id);
+        Student student = repository.findById(id);
+        if (student == null) {
+            throw new StudentNotFoundException("Student with id " + id + " not found");
+        }
+        return student;
     }
 
     public List<Student> getAllStudents() {
@@ -38,7 +46,10 @@ public class StudentService {
 
     public boolean deactivateStudent(int id) {
         Student student = repository.findById(id);
-        if (student != null && student.isActive()) {
+        if (student == null) {
+            throw new StudentNotFoundException("Student with id " + id + " not found");
+        }
+        if (student.isActive()) {
             student.setActive(false);
             return true;
         }
@@ -47,21 +58,21 @@ public class StudentService {
 
     public boolean activateStudent(int id) {
         Student student = repository.findById(id);
-        if (student != null && !student.isActive()) {
+        if (student == null) {
+            throw new StudentNotFoundException("Student with id " + id + " not found");
+        }
+        if (!student.isActive()) {
             student.setActive(true);
             return true;
         }
         return false;
     }
 
-    public boolean updateHourlyRate(int id, BigDecimal hourlyRate) {
-        if  (hourlyRate != null && hourlyRate.compareTo(BigDecimal.ZERO) > 0) {
-            Student student = repository.findById(id);
-            if (student != null) {
-                student.setHourlyRate(hourlyRate);
-                return true;
-            }
+    public void updateHourlyRate(int id, BigDecimal hourlyRate) {
+        Student student = repository.findById(id);
+        if  (student == null) {
+            throw new StudentNotFoundException("Student with id " + id + " not found");
         }
-        return false;
+        student.setHourlyRate(hourlyRate);
     }
 }
