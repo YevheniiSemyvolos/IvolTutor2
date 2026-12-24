@@ -34,7 +34,7 @@ public class Main {
         //test 5
         System.out.println("TEST 5:");
         service.addStudent(student2);
-        System.out.println(service.getActiveStudents());                //expected: [studen1, studen2]
+        System.out.println(service.getAllStudents());                //expected: [studen1, studen2]
 
         //test 6
         System.out.println("TEST 6:");
@@ -58,7 +58,9 @@ public class Main {
 
         //test 11
         System.out.println("TEST 11:");
-        System.out.println(service.updateHourlyRate(1, new BigDecimal(25))); //expected: true
+        System.out.println(service.getStudentById(1).getHourlyRate());                  //expected:54
+        System.out.println(service.updateHourlyRate(1, new BigDecimal(25)));    //expected: true
+        System.out.println(service.getStudentById(1).getHourlyRate());                  //expected: 25
 
         //test 12
         System.out.println("TEST 12:");
@@ -74,7 +76,7 @@ public class Main {
 
         //test 15
         System.out.println("TEST 15:");
-        System.out.println(service.updateHourlyRate(999, null)); //expected: false
+        System.out.println(service.updateHourlyRate(999, new BigDecimal(100))); //expected: false
 
         //test 16
         System.out.println("TEST 16:");
