@@ -18,7 +18,7 @@ public class StudentService {
 
     public void addStudent(Student student) {
         if (student == null) {
-            throw new StudentNotFoundException("Student cannot be null");
+            throw new IllegalArgumentException("Student cannot be null");
         }
         if (repository.findById(student.getId()) != null) {
             throw new DuplicateStudentException("Student with id " + student.getId() + " already exists");
@@ -45,10 +45,7 @@ public class StudentService {
     }
 
     public boolean deactivateStudent(int id) {
-        Student student = repository.findById(id);
-        if (student == null) {
-            throw new StudentNotFoundException("Student with id " + id + " not found");
-        }
+        Student student = getStudentById(id);
         if (student.isActive()) {
             student.setActive(false);
             return true;
@@ -57,10 +54,7 @@ public class StudentService {
     }
 
     public boolean activateStudent(int id) {
-        Student student = repository.findById(id);
-        if (student == null) {
-            throw new StudentNotFoundException("Student with id " + id + " not found");
-        }
+        Student student = getStudentById(id);
         if (!student.isActive()) {
             student.setActive(true);
             return true;
@@ -69,10 +63,7 @@ public class StudentService {
     }
 
     public void updateHourlyRate(int id, BigDecimal hourlyRate) {
-        Student student = repository.findById(id);
-        if  (student == null) {
-            throw new StudentNotFoundException("Student with id " + id + " not found");
-        }
+        Student student = getStudentById(id);
         student.setHourlyRate(hourlyRate);
     }
 }
