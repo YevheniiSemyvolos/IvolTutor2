@@ -13,54 +13,78 @@ public class Main {
 
         //test 1
         System.out.println("TEST 1:");
-        Student student1 = new Student(1, "Ast", "Tesla", "pipa@gmail.com", BigDecimal.valueOf(20));
+        Student student1 = new Student(1, "Ast", "Tesla", "pipa@gmail.com", BigDecimal.valueOf(54));
+        Student student1_1 = new Student(1, "Ne_Ast", "Ne_Tesla", "ne_pipa@gmail.com", BigDecimal.valueOf(10));
         Student student2 = new Student(2, "Yarik", "Shapa", "yarik@gmail.com", BigDecimal.valueOf(15));
 
-        service.addStudent(student1);
-        service.addStudent(student2);
-
-        System.out.println(service.getAllStudents().size());                     //expected: 2
+        System.out.println(service.addStudent(student1));           //expected: true
 
         //test 2
         System.out.println("TEST 2:");
-        for (Student student : service.getAllStudents()) {
-            System.out.println(student.getFullName());              //expected: Ast Tesla Yarik Shapa
-        }
+        System.out.println(service.addStudent(student1_1));
 
         //test 3
         System.out.println("TEST 3:");
-        System.out.println(service.findById(1).getFullName());   //exected: Ast Tesla
+        System.out.println(service.getStudentById(1).getFullName());    //expected: Ast Tesla
 
         //test 4
         System.out.println("TEST 4:");
-        System.out.println(repository.findById(999));               //exected: null
+        System.out.println(service.getStudentById(999));                //expected: null
 
         //test 5
         System.out.println("TEST 5:");
-        repository.save(student1);
-        System.out.println(repository.count());                     //exected: 2
+        service.addStudent(student2);
+        System.out.println(service.getActiveStudents());                //expected: [studen1, studen2]
 
         //test 6
         System.out.println("TEST 6:");
-        Student student3 = new Student(1, "Vlad", "Musia", "musik@gmail.com", BigDecimal.valueOf(40));
-        repository.save(student3);
-        System.out.println(repository.count());                     //exected: 2
+        System.out.println(service.deactivateStudent(1));           //expected: true
 
         //test 7
         System.out.println("TEST 7:");
-        System.out.println(repository.deleteById(2));               //exected: true
+        System.out.println(service.deactivateStudent(1));           //expected: false
 
         //test 8
         System.out.println("TEST 8:");
-        System.out.println(repository.count());                     //expected: 1
+        System.out.println(service.getActiveStudents());                //expected: [student2]
 
         //test 9
         System.out.println("TEST 9:");
-        System.out.println(repository.deleteById(999));             //expected: false
+        System.out.println(service.activateStudent(1));             //expected: true
 
         //test 10
         System.out.println("TEST 10:");
-        System.out.println(repository.findById(2));                 //expected: null
+        System.out.println(service.activateStudent(1));             //expected: false
+
+        //test 11
+        System.out.println("TEST 11:");
+        System.out.println(service.updateHourlyRate(1, new BigDecimal(25))); //expected: true
+
+        //test 12
+        System.out.println("TEST 12:");
+        System.out.println(service.updateHourlyRate(1, new BigDecimal(0))); //expected: false
+
+        //test 13
+        System.out.println("TEST 13:");
+        System.out.println(service.updateHourlyRate(1, new BigDecimal(-10))); //expected: false
+
+        //test 14
+        System.out.println("TEST 14:");
+        System.out.println(service.updateHourlyRate(1, null)); //expected: false
+
+        //test 15
+        System.out.println("TEST 15:");
+        System.out.println(service.updateHourlyRate(999, null)); //expected: false
+
+        //test 16
+        System.out.println("TEST 16:");
+        System.out.println(service.deactivateStudent(999));     //expected: false
+
+        //test 17
+        System.out.println("TEST 17:");
+        System.out.println(service.activateStudent(999));       //expected: false
+
+
 
     }
 }
