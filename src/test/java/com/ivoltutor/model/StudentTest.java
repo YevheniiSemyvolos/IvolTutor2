@@ -1,4 +1,5 @@
-import com.ivoltutor.model.Student;
+package com.ivoltutor.model;
+
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
@@ -33,7 +34,7 @@ class StudentTest{
     void shouldRejectBlankFirstName() {
         assertThrows(IllegalArgumentException.class, () -> {
             new Student(
-                    1, "Alex", "", "alex@gmail.com", BigDecimal.valueOf(25)
+                    1, "", "Smith", "alex@gmail.com", BigDecimal.valueOf(25)
             );
         });
     }
@@ -42,7 +43,7 @@ class StudentTest{
     void shouldRejectEmailWithoutSymbolAt() {
         assertThrows(IllegalArgumentException.class, () -> {
             new Student(
-                    1, "Alex", "", "alex.at.gmail.com", BigDecimal.valueOf(25)
+                    1, "Alex", "Smith", "alex.at.gmail.com", BigDecimal.valueOf(25)
             );
         });
     }
