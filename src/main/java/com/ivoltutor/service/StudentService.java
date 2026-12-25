@@ -4,11 +4,12 @@ import com.ivoltutor.exception.DuplicateStudentException;
 import com.ivoltutor.exception.StudentNotFoundException;
 import com.ivoltutor.repository.StudentRepository;
 import com.ivoltutor.model.Student;
+import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.List;
 
-
+@Service
 public class StudentService {
     private final StudentRepository repository;
 
