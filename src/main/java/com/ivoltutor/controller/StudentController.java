@@ -6,7 +6,6 @@ import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.awt.print.Book;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -38,7 +37,7 @@ public class StudentController {
     ) {}
 
     @PostMapping
-    public ResponseEntity<Student> addStudent(@RequestBody CreateStudentRequest request) {
+    public ResponseEntity<Void> addStudent(@RequestBody CreateStudentRequest request) {
         Student student = new Student(
                 request.id(),
                 request.firstName(),
