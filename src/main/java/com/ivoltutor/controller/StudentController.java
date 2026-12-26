@@ -4,13 +4,12 @@ import com.ivoltutor.dto.CreateStudentRequest;
 import com.ivoltutor.dto.UpdateHourlyRateRequest;
 import com.ivoltutor.model.Student;
 import com.ivoltutor.service.StudentService;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.math.BigDecimal;
 import java.util.List;
+
+import java.net.URI;
 
 @RequestMapping("/api/students")
 @RestController
@@ -44,7 +43,9 @@ public class StudentController {
         );
         this.service.addStudent(student);
 
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+        return ResponseEntity
+                .created(URI.create("/api/students/" + student.getId()))
+                .build();
     }
 
     @GetMapping("/active")
@@ -52,23 +53,23 @@ public class StudentController {
         return this.service.getActiveStudents();
     }
 
-    @PatchMapping("{id}/hourly-rate")
-    public ResponseEntity<Void> UpdateHourlyRateOfStudent(
+    @PatchMapping("/{id}/hourly-rate")
+    public ResponseEntity<Void> updateHourlyRate(
             @PathVariable int id, @RequestBody UpdateHourlyRateRequest request
     ) {
         this.service.updateHourlyRate(id, request.hourlyRate());
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+        return ResponseEntity.noContent().build();
     }
 
-    @PatchMapping("{id}/activate")
+    @PatchMapping("/{id}/activate")
     public ResponseEntity<Void> activateStudent(@PathVariable int id) {
         this.service.activateStudent(id);
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+        return ResponseEntity.noContent().build();
     }
 
-    @PatchMapping("{id}/deactivate")
+    @PatchMapping("/{id}/deactivate")
     public ResponseEntity<Void> deactivateStudent(@PathVariable int id) {
         this.service.deactivateStudent(id);
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+        return ResponseEntity.noContent().build();
     }
 }
